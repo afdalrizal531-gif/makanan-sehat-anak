@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Admin - Piring Ceria</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f5fc;
+            color: #302b3f;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 235px;
+            background: #7052a3;
+            color: white;
+            padding: 25px 16px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 5px 10px 35px;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 12px;
+            font-weight: normal;
+            margin-top: 6px;
+            color: #e8ddf7;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #dfd2f1;
+            margin: 20px 10px 10px;
+            text-transform: uppercase;
+        }
+
+        .menu a {
+            display: block;
+            padding: 13px;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #8b70b8;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            margin: 0 0 8px;
+            font-size: 27px;
+        }
+
+        .muted {
+            color: #898398;
+            font-size: 13px;
+        }
+
+        .admin {
+            background: white;
+            padding: 11px 17px;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 19px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(50,30,80,.05);
+        }
+
+        .stat-icon {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: bold;
+            color: #7052a3;
+            margin: 5px 0;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #898398;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(50,30,80,.05);
+            margin-bottom: 22px;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading h2 {
+            margin: 0 0 7px;
+            font-size: 18px;
+        }
+
+        .btn {
+            border: 0;
+            padding: 9px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 12px;
+            display: inline-block;
+        }
+
+        .btn-add {
+            background: #7052a3;
+            color: white;
+        }
+
+        .btn-edit {
+            background: #eee8f8;
+            color: #7052a3;
+        }
+
+        .btn-delete {
+            background: #fde8e8;
+            color: #c03939;
+        }
+
+        .chart-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            min-height: 180px;
+            flex-wrap: wrap;
+        }
+
+        .donut {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #8061b2 {{ $photoPercent }}%,
+                #eee9f5 0
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-inner {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .donut-inner strong {
+            font-size: 25px;
+            color: #7052a3;
+        }
+
+        .legend p {
+            font-size: 13px;
+            margin: 12px 0;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .purple { background: #8061b2; }
+        .gray { background: #eee9f5; }
+
+        .quick-item {
+            padding: 13px;
+            background: #f8f5fc;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .quick-item a {
+            color: #7052a3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .tips {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .tips-picture {
+            min-width: 125px;
+            height: 110px;
+            border-radius: 13px;
+            background: #f1eafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .tips h3 {
+            margin-top: 0;
+            font-size: 16px;
+        }
+
+        .tips p {
+            color: #777184;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #eeeaf3;
+            text-align: left;
+        }
+
+        th {
+            color: #777184;
+            background: #faf9fc;
+        }
+
+        .food-image {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 9px;
+        }
+
+        .emoji { font-size: 28px; }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #999;
+        }
+
+        @media(max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width: 750px) {
+            .layout { display: block; }
+            .sidebar { width: 100%; }
+            .main { padding: 18px; }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            💜 Piring Ceria
+            <small>Admin Panel</small>
+        </div>
+
+        <div class="menu-title">Menu Utama</div>
+
+        <nav class="menu">
+            <a href="/admin/dashboard" class="active">🏠 Dashboard</a>
+            <a href="/admin/sayuran/tambah">🥦 Tambah Sayuran</a>
+            <a href="/kuis">📝 Kuis Anak</a>
+            <a href="/">🌐 Lihat Website</a>
+        </nav>
+
+        <div class="menu-title">Akun</div>
+
+        <nav class="menu">
+            <form action="/admin/logout" method="POST">
+                @csrf
+                <button type="submit" class="btn"
+                    style="background:#8b70b8;color:white;width:100%;text-align:left;padding:13px">
+                    🚪 Logout
+                </button>
+            </form>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Dashboard Admin</h1>
+                <div class="muted">
+                    Selamat datang di panel pengelolaan Piring Ceria.
+                </div>
+            </div>
+
+            <div class="admin">
+                👤 {{ session('admin_username', 'Administrator') }}
+            </div>
+        </div>
+
+        <!-- LIMA KARTU STATISTIK -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">🥦</div>
+                <div class="stat-label">Total Sayuran</div>
+                <div class="stat-number">{{ $total }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🖼️</div>
+                <div class="stat-label">Foto Terpasang</div>
+                <div class="stat-number">{{ $withImage }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📷</div>
+                <div class="stat-label">Belum Ada Foto</div>
+                <div class="stat-number">{{ $withoutImage }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div class="stat-label">Kuis Anak</div>
+                <div class="stat-number">{{ \App\Models\Quiz::count() }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🌱</div>
+                <div class="stat-label">Edukasi Sayuran</div>
+                <div class="stat-number">{{ $total }}</div>
+            </div>
+
+        </section>
+
+        <!-- GRAFIK DAN MENU CEPAT -->
+        <section class="content-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>📊 Kelengkapan Foto Sayuran</h2>
+                        <span class="muted">Statistik foto sayuran</span>
+                    </div>
+                </div>
+
+                <div class="chart-area">
+                    <div class="donut">
+                        <div class="donut-inner">
+                            <strong>{{ $photoPercent }}%</strong>
+                            <span class="muted">Terpasang</span>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <p>
+                            <span class="dot purple"></span>
+                            Foto terpasang: <strong>{{ $withImage }}</strong>
+                        </p>
+                        <p>
+                            <span class="dot gray"></span>
+                            Belum ada foto: <strong>{{ $withoutImage }}</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>⚡ Menu Cepat</h2>
+                        <span class="muted">Kelola website dengan mudah</span>
+                    </div>
+                </div>
+
+                <div class="quick-item">
+                    🥦 <a href="/admin/sayuran/tambah">Tambah Data Sayuran</a>
+                </div>
+
+                <div class="quick-item">
+                    📝 <a href="/kuis">Lihat Kuis Anak</a>
+                </div>
+
+                <div class="quick-item">
+                    🌐 <a href="/">Buka Halaman Utama</a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TIPS SEHAT -->
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>🌱 Tips Sehat untuk Anak</h2>
+                    <span class="muted">Edukasi makanan sehat</span>
+                </div>
+            </div>
+
+            <div class="tips">
+                <div class="tips-picture">🥗🥕🥦🍅</div>
+
+                <div>
+                    <h3>Ayo Makan Sayur Setiap Hari!</h3>
+                    <p>
+                        Sayuran mengandung vitamin, mineral, dan serat
+                        yang dibutuhkan tubuh untuk tumbuh sehat.
+                        Biasakan anak mengonsumsi sayuran dengan
+                        berbagai warna agar kebutuhan gizinya lebih
+                        beragam. Sajikan makanan dengan tampilan
+                        menarik supaya anak semakin semangat mencoba
+                        sayuran.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABEL DATA SAYURAN -->
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>📋 Data Sayuran</h2>
+                    <span class="muted">
+                        Kelola informasi makanan sehat di website
+                    </span>
+                </div>
+
+                <a href="/admin/sayuran/tambah" class="btn btn-add">
+                    + Tambah Sayuran
+                </a>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>Nama Sayuran</th>
+                            <th>Ringkasan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    @forelse($vegetables as $vegetable)
+                        <tr>
+                            <td>
+                                @if($vegetable->image)
+                                    <img class="food-image"
+                                         src="{{ asset('images/sayuran/' . $vegetable->image) }}"
+                                         alt="{{ $vegetable->name }}">
+                                @else
+                                    <span class="emoji">
+                                        {{ $vegetable->emoji }}
+                                    </span>
+                                @endif
+                            </td>
+
+                            <td>
+                                <strong>{{ $vegetable->name }}</strong>
+                            </td>
+
+                            <td>{{ $vegetable->summary }}</td>
+
+                            <td>
+                                <a class="btn btn-edit"
+                                   href="/admin/sayuran/{{ $vegetable->id }}/edit">
+                                    Edit
+                                </a>
+
+                                <form action="/admin/sayuran/{{ $vegetable->id }}"
+                                      method="POST"
+                                      style="display:inline"
+                                      onsubmit="return confirm('Yakin ingin menghapus sayuran ini?')">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button class="btn btn-delete" type="submit">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="empty">
+                                Belum ada data sayuran.
+                            </td>
+                        </tr>
+                    @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+</body>
+</html>
